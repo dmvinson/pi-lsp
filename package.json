@@ -1,0 +1,39 @@
+{
+  "name": "pi-lsp",
+  "version": "0.1.0",
+  "description": "Pi extension package to run user-configured Language Server Protocol (LSP) servers",
+  "type": "module",
+  "keywords": ["pi-package", "pi", "lsp", "language-server"],
+  "license": "MIT",
+  "files": ["dist", "README.md", "LICENSE"],
+  "pi": {
+    "extensions": ["./dist/extension.js"]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": ">=0.50.0 <1",
+    "@sinclair/typebox": ">=0.34.0 <1"
+  },
+  "dependencies": {
+    "vscode-jsonrpc": "^8.2.0",
+    "vscode-languageserver-protocol": "^3.17.5"
+  },
+  "devDependencies": {
+    "@mariozechner/pi-coding-agent": "^0.50.1",
+    "@sinclair/typebox": "^0.34.41",
+    "@types/node": "^24.3.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/extension.ts --format esm --target node20 --out-dir dist --clean --sourcemap && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "test": "bun test"
+  }
+}
