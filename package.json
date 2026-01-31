@@ -32,7 +32,7 @@
   },
   "scripts": {
     "build": "tsup src/extension.ts --format esm --target node20 --out-dir dist --clean --sourcemap && tsc -p tsconfig.build.json",
-    "prepare": "npm run build",
+    "prepare": "tsup src/extension.ts --format esm --target node20 --out-dir dist --clean --sourcemap && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "test": "bun test"
   }
